@@ -77,6 +77,7 @@ var GUIMenuIDs = func() map[string]string {
 		"text.bigger":         "gui_font_bigger", "text.smaller": "gui_font_smaller", "text.reset": "gui_font_reset",
 		"quickTerminal.toggle": "gui_quick_terminal",
 		"theme.pick":           "theme_picker", "theme.edit": "edit_theme",
+		"session.color": "set_session_accent", "pane.color": "set_accent",
 	}
 	for n := '1'; n <= '9'; n++ {
 		m["workspace."+string(n)] = "switch_workspace_" + string(n)

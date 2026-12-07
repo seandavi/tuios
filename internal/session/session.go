@@ -1379,6 +1379,7 @@ type Session struct {
 	returnTo          map[int]int
 	treeOps           [1024]treeOpRecord
 	zoomOpAt          int
+	stackOpAt         int
 	recountMu         sync.Mutex
 	focusIntent       bool
 	focusNeutral      bool
@@ -2936,6 +2937,9 @@ func (s *Session) updateStateFrom(state *SessionState, seen bool) (accepted, beh
 			reconcileStale(state, prev, s.hasLivePTY)
 			if state.BaseVersion < s.zoomOpAt {
 				keepDaemonZoom(state, prev)
+			}
+			if state.BaseVersion < s.stackOpAt {
+				keepDaemonStacks(state, prev)
 			}
 			if s.pushOwnsFocusLocked(origin, state.BaseVersion, mine) {
 				keepClientFocus(state, mine)

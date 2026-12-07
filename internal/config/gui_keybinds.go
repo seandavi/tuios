@@ -41,6 +41,8 @@ var GUIActionDescriptions = map[string]string{
 	"gui_toggle_files":         "Show or hide the files panel",
 	"gui_toggle_right_sidebar": "Show or hide the right sidebar",
 	"gui_quick_terminal":       "Show or hide the quick terminal, from any app",
+	"gui_move_session":         "Move the session to a project",
+	"gui_rename_project":       "Rename the project of the session",
 }
 
 // GUIMenuIDs maps each id of a guios menu command to the action it runs. The
@@ -78,6 +80,7 @@ var GUIMenuIDs = func() map[string]string {
 		"quickTerminal.toggle": "gui_quick_terminal",
 		"theme.pick":           "theme_picker", "theme.edit": "edit_theme",
 		"session.color": "set_session_accent", "pane.color": "set_accent",
+		"session.space": "gui_move_session", "space.rename": "gui_rename_project",
 	}
 	for n := '1'; n <= '9'; n++ {
 		m["workspace."+string(n)] = "switch_workspace_" + string(n)

@@ -1454,7 +1454,11 @@ func (a *App) moveSession(id, project string) {
 	if s := a.session(id); s != nil {
 		s.Project = project
 	}
-	a.call(id, "move", proto.MoveParams{ID: id, Project: project, Index: -1}, nil)
+	a.call(id, "move", proto.MoveParams{ID: id, Project: project, Index: -1}, func(err error) {
+		if err != nil {
+			a.toast(locales.SpaceFailed(err.Error()))
+		}
+	})
 }
 
 func (a *App) selectOffset(d int) {

@@ -22083,3 +22083,21 @@ Run on 2026-12-07 on macOS (arm64), real backend, over main at 0f310e53f.
 ```sh
 TUIOS_E2E=1 TUIOS_E2E_BIN=/path/to/tuios go test -count=1 -v -run '^TestLinkFromAFarPaneOpensThroughAForward$' .
 ```
+
+## TestPortsListShowsOpensStopsAndAddsForwards: the Ports list
+
+leader t P opens a list of the port forwards of this machine: the forwards of
+`tuios forward`, the forwards for far localhost links, and the ones added in
+the list. The test opens, stops and adds forwards there against far servers
+on a fake build.
+
+Run on 2026-12-08 on macOS (arm64), real backend, over the link forward branch at 9545d27a0.
+
+| Control | How | Failure | Verdict |
+| --- | --- | --- | --- |
+| No Ports list | the test against a binary built from the link forward branch | the key step: "the window menu has no Ports row" | **caught** |
+| An add row for this machine | the test types localhost:PORT | none: the row says "can not add", and enter adds no forward | passes |
+
+```sh
+TUIOS_E2E=1 TUIOS_E2E_BIN=/path/to/tuios go test -count=1 -v -run '^TestPortsListShowsOpensStopsAndAddsForwards$' .
+```

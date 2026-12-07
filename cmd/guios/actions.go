@@ -57,6 +57,8 @@ func (a *App) run(id string, args map[string]string) {
 		a.startMention()
 	case "reply.preview":
 		a.previewReply()
+	case "agents.artifacts":
+		a.openArtifacts()
 	case "agents.new":
 		if b := a.ck.tabs.board; a.ck.open && a.ck.view == viewBoard && b != nil {
 			if t, ok := b.card(b.sel); ok {
@@ -229,6 +231,7 @@ var actionTitles = map[string]func() string{
 	"machine.keepAwake":       locales.ActionKeepAwake,
 	"reply.mention":           locales.ActionReplyMention,
 	"reply.preview":           locales.ActionReplyPreview,
+	"agents.artifacts":        locales.ActionAgentArtifacts,
 	"agents.new":              locales.ActionNewAgent,
 	"session.next":            locales.ActionNextSession,
 	"session.previous":        locales.ActionPreviousSession,
@@ -351,7 +354,7 @@ func (a *App) menu() *mygo.Menu {
 		{Label: locales.MenuSession(), Submenu: a.items("Session",
 			[]string{"session.new", "session.newHome", "session.newWorktree", "project.open", "host.add"},
 			[]string{"palette.open", "conversation.resume", "session.attention", "agents.toggle", "agents.new", "session.next", "session.previous"},
-			[]string{"reply.mention", "reply.preview"},
+			[]string{"reply.mention", "reply.preview", "agents.artifacts"},
 			[]string{"session.rename", "pane.restart"},
 			[]string{"pane.close", "session.close"})},
 		{Role: mygo.RoleEditMenu, Submenu: append([]*mygo.MenuItem{{Role: mygo.RoleUndo}, {Role: mygo.RoleRedo}, mygo.Separator(),

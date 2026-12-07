@@ -114,6 +114,7 @@ var actionWords = map[string]string{
 	"machine.keepAwake":   "keep awake sleep suspend caffeinate power inhibit",
 	"reply.mention":       "mention at @ name pane agent file folder reply composer",
 	"reply.preview":       "preview image picture attachment reply composer full size",
+	"agents.artifacts":    "artifacts tml form surface dashboard table screenshot shown agent",
 	"session.next":        "switch tab forward",
 	"session.previous":    "switch tab back backward",
 	"session.rename":      "name title label",

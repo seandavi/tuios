@@ -160,8 +160,8 @@ tuios.dev/acp v0.0.0-20261130094043-6ac74451a826 h1:lLq7riBHBS4354E+KIIpgelwopqh
 tuios.dev/acp v0.0.0-20261130094043-6ac74451a826/go.mod h1:G4Fh5G1rF22PhcsoVn8D4spw7iH4jpbmMt2Vi9XUCXA=
 tuios.dev/harness v0.0.0-20261202034920-56563e6b865f h1:rITECVPf4Y2e2yU5k8uWEKhYEFCYmzI1bzriLjZvmzk=
 tuios.dev/harness v0.0.0-20261202034920-56563e6b865f/go.mod h1:nZuENAPHqs5deMf/IX00Gyp1+fwsnJ1RzhlAcaE/Eg8=
-tuios.dev/loom v0.2.3-0.20261130094120-9bdf31caee62 h1:8jN6IDT+v6iBJjzzqMBt0XQd/vT3TPgvofpRdVIA/X0=
-tuios.dev/loom v0.2.3-0.20261130094120-9bdf31caee62/go.mod h1:9ngW6Aum7lUnULK7z8tuf/+RYdle8fkAp069hpZ0eQc=
+tuios.dev/loom v0.2.3-0.20261207210111-5270a84b1f98 h1:w2PvpoqYELVNZ9a1oH2PckKTupACHLkQItx+2g1e+2w=
+tuios.dev/loom v0.2.3-0.20261207210111-5270a84b1f98/go.mod h1:6mdYq9iDUgooWIZzEJ4hNhjpa/Y0CwcWFEDnEyV0/cI=
 tuios.dev/plot v0.2.3-0.20261130094042-3c9169ea5843 h1:iWGn0NejDw4K8p9lakughFooPirRcTqIxxIAfJW9teY=
 tuios.dev/plot v0.2.3-0.20261130094042-3c9169ea5843/go.mod h1:YNjGUvsZUCEfRcs27dMp8Y09OYHMj7ahPdXN8jzXiKc=
 tuios.dev/progresume v0.0.0-20261130094044-7fef5c828482 h1:YlQpEDKY7w15J2qcb5dxrO+csuldUbDUbCL3IYAIfsM=
@@ -174,8 +174,8 @@ tuios.dev/sketch v0.4.1-0.20261130094054-daf6adf5b5fe h1:pV003vHktVL5OKl6J+IUk52
 tuios.dev/sketch v0.4.1-0.20261130094054-daf6adf5b5fe/go.mod h1:jKG3f62XdtC5FL+k4b574CzO0D7yx4ZbutiATbQDN9Y=
 tuios.dev/swatch v0.1.2-0.20261130094043-bc993b250bb5 h1:LD3EKHVjTcyB7P+E0WkHnNwGK/94O32bG+mllxb52lA=
 tuios.dev/swatch v0.1.2-0.20261130094043-bc993b250bb5/go.mod h1:+ugij9/if5+9Gn+LQWgYwkr+KJgEKacdCGVGV+d5gzw=
-tuios.dev/tml v0.1.2-0.20261130094043-7a81a586d69c h1:m+C3s5IrDnVpmIjkR/fMbPRbr9z6ziJRGdPeMYJryuA=
-tuios.dev/tml v0.1.2-0.20261130094043-7a81a586d69c/go.mod h1:8F9rKdZTa4zslNLjGxEMDA+UUw3RODNSU/tbYDcSMdc=
+tuios.dev/tml v0.1.2-0.20261207210004-9d4fe101c0e3 h1:y9HCFRb2Z0d7Of18dl5UO+kddhSFxGIAogxnCC9Q/Eg=
+tuios.dev/tml v0.1.2-0.20261207210004-9d4fe101c0e3/go.mod h1:8F9rKdZTa4zslNLjGxEMDA+UUw3RODNSU/tbYDcSMdc=
 tuios.dev/trp v0.0.0-20261206105340-515d6b72a834 h1:WlIU8mbJdHFL9obpocfMaqhB+15/E9DzJqBwbAlfAtU=
 tuios.dev/trp v0.0.0-20261206105340-515d6b72a834/go.mod h1:ICPrVfk3VqGlAbjEbWG5NgUmRSiG5G4qvez4OIUd4HM=
 tuios.dev/vt v0.3.4-0.20261204161025-6bdbb16cdbef h1:yQrOCqic6TR52/fSvnaKQBuOVSuDORM0lG7Fd4X9jHs=

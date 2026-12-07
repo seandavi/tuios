@@ -7,6 +7,29 @@ below. Two of them are **not** caught here; that is written down rather than
 papered over, because a suite whose real coverage is unknown is worse than no
 suite.
 
+## Pane logs and pipe-pane
+
+`tuios pipe-pane`, the `toggle_pane_log` key and the tmux shim's `pipe-pane`
+send a pane's raw output to a file with a size cap and rotation, or to a
+command. `TestPipePaneLogsRawBytesWithACapAndRotation` logs from the CLI with
+a 4096 byte cap and keep 2. `TestPaneLogKeyMarksTheTitle` presses the key and
+the palette row and reads the title badge. `TestTmuxShimPipePaneRunsTheCommand`
+runs `pipe-pane -o`, `-o` again and `-I` from a script under the shim.
+
+Run on 2026-12-07 on macOS:
+
+| Change | Test | Failure | Verdict |
+| --- | --- | --- | --- |
+| `panePipe.write` never rotates (`if false && pp.size >= pp.maxBytes`) | `TestPipePaneLogsRawBytesWithACapAndRotation` | "the log rotates and holds the last line" | caught |
+| `panePipe.rotate` deletes the full file instead of moving it to `NAME.1` | `TestPipePaneLogsRawBytesWithACapAndRotation` | "the full file pane.log.2: want exactly 4096 bytes ... no such file or directory" | caught |
+| `panePipe.write` drops the ESC bytes | `TestPipePaneLogsRawBytesWithACapAndRotation` | "the log must hold the raw bytes" | caught |
+| `windowTitleText` adds no badge for `Logging` | `TestPaneLogKeyMarksTheTitle` | "the title shows no log badge after leader y" | caught |
+| the shim does not register `pipe-pane` | `TestTmuxShimPipePaneRunsTheCommand` | "the script under the shim failed; the pipe wrote \"\"" | caught |
+| `panePipe.closeSink` returns before it ends the command | `TestTmuxShimPipePaneRunsTheCommand` | "the stopped pipe's command ends" | caught |
+
+Repeat from the repository root:
+`just e2e 'TestPipePaneLogs|TestPaneLogKey|TestTmuxShimPipePane' -v`.
+
 ## Closing a window on another machine
 
 Closing a window that runs on build must end its program there.

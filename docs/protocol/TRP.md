@@ -50,6 +50,10 @@ implements section 7.3 behind the `--state-sync` flag of `tuios connect`.
 Sections 6, 7.5, 8 and 9 describe messages that the schema holds, but no
 peer sends them yet. They can change before a peer uses them.
 
+The Python SDK in `trp/sdk/python` implements sections 2.1, 2.2, 3 to 5,
+6.1, 6.2, 7.1, 7.2, 7.4 and 10. It does not implement the TCP fallback of
+section 2.3 or screen state.
+
 ## 2. Transport
 
 ### 2.1. QUIC
@@ -615,6 +619,7 @@ serves every op and no check fails.
 cd trp
 go run ./cmd/trpconform -- ADAPTER-COMMAND [ARGS...]
 go run ./cmd/trpconform -- go run ./cmd/trpconform -adapter   # the Go codec
+PYTHONPATH=sdk/python go run ./cmd/trpconform -- python3 -m tuios_trp.conform   # the Python SDK
 ```
 
 The runner prints each failed check and a summary line. It exits 0 when every

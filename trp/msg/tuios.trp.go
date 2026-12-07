@@ -3625,7 +3625,11 @@ type ImageRef struct {
 	PlacementID uint32
 	Cols        uint32
 	Rows        uint32
-	aliased     bool
+	// keys is the control data of a kitty graphics transmission, without the
+	// payload and the m key. The client puts the image back in the output as
+	// that transmission, so the terminal gets the same command.
+	Keys    string
+	aliased bool
 }
 
 // MessageName returns the full schema name of the message.
@@ -3647,6 +3651,7 @@ func (m *ImageRef) Reset() {
 	m.PlacementID = 0
 	m.Cols = 0
 	m.Rows = 0
+	m.Keys = ""
 	m.aliased = false
 }
 
@@ -3672,6 +3677,9 @@ func (m *ImageRef) ProtoSize() (n int) {
 	}
 	if m.Rows != 0 {
 		n += 1 + wire.SizeVarint(uint64(m.Rows))
+	}
+	if len(m.Keys) > 0 {
+		n += 1 + wire.SizeBytes(len(m.Keys))
 	}
 	return n
 }
@@ -3704,6 +3712,9 @@ func (m *ImageRef) AppendProto(b []byte) []byte {
 	if m.Rows != 0 {
 		b = append(b, 0x38)
 		b = wire.AppendVarint(b, uint64(m.Rows))
+	}
+	if len(m.Keys) > 0 {
+		b = wire.AppendString(append(b, 0x42), m.Keys)
 	}
 	return b
 }
@@ -3791,6 +3802,22 @@ func (m *ImageRef) merge(b []byte, alias bool) error {
 			}
 			m.Rows = uint32(v)
 			b = b[n:]
+		case num == 8 && typ == wire.BytesType:
+			v, n := wire.ConsumeBytes(b)
+			if n < 0 {
+				return wire.Err(n)
+			}
+			b = b[n:]
+			if !utf8.Valid(v) {
+				return wire.ErrUTF8
+			}
+			var s string
+			if alias {
+				s = unsafe.String(unsafe.SliceData(v), len(v))
+			} else {
+				s = string(v)
+			}
+			m.Keys = s
 		default:
 			n := wire.SkipField(b, num, typ)
 			if n < 0 {

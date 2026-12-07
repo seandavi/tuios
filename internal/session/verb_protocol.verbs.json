@@ -555,6 +555,10 @@
       {
         "name": "session",
         "description": "The session the nonce is for. The nonce then acts only in that session. Omit it for every session."
+      },
+      {
+        "name": "draws_popups",
+        "description": "Set it to true when this app draws popups. The popup verb and tml-open with target popup then work while no TUI client is attached, as long as the presence lasts."
       }
     ],
     "returns": [

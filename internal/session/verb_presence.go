@@ -4,7 +4,8 @@ import "encoding/json"
 
 func (d *Daemon) verbAttachPresence(cs *connState, params json.RawMessage) (any, *verbError) {
 	var p struct {
-		Session string `json:"session"`
+		Session     string `json:"session"`
+		DrawsPopups bool   `json:"draws_popups"`
 	}
 	if verr := decodeParams(params, &p); verr != nil {
 		return nil, verr
@@ -32,6 +33,7 @@ func (d *Daemon) verbAttachPresence(cs *connState, params json.RawMessage) (any,
 	cs.mu.Lock()
 	cs.presenceNonce = nonce
 	cs.presenceSession = sessionID
+	cs.drawsPopups = p.DrawsPopups
 	cs.mu.Unlock()
 	LogBasic("Client %s holds a presence (session %q)", cs.clientID, sessionName)
 	out := map[string]any{
@@ -43,4 +45,21 @@ func (d *Daemon) verbAttachPresence(cs *connState, params json.RawMessage) (any,
 		out["session"] = sessionName
 	}
 	return out, nil
+}
+
+func (d *Daemon) hasPopupViewer(sess *Session) bool {
+	if d.hasTUIClient(sess) {
+		return true
+	}
+	d.clientsMu.RLock()
+	defer d.clientsMu.RUnlock()
+	for _, cs := range d.clients {
+		cs.mu.Lock()
+		ok := cs.drawsPopups && cs.presenceNonce != "" && (cs.presenceSession == "" || cs.presenceSession == sess.ID)
+		cs.mu.Unlock()
+		if ok {
+			return true
+		}
+	}
+	return false
 }

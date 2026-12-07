@@ -719,6 +719,7 @@ Run `tuios keybinds list` to see the keys that your config sets.
 | `ctrl+shift+o` | `gui_open_project` | Open a project folder as a session |
 | `ctrl+shift+space` | `gui_pane_picker` | Pick a pane by its letter |
 | `ctrl+shift+v` | `gui_paste` | Paste |
+| `ctrl+alt+w` | `gui_popup_close` | Close the popup that is open over the panes |
 | `ctrl+shift+q` | `gui_quit` | Quit the app. Sessions keep running |
 | `ctrl+shift+u` | `gui_reopen_closed` | Open the last closed pane again |
 | `ctrl+shift+m` | `gui_reply_mention` | Name a pane, an agent or a file in the reply |

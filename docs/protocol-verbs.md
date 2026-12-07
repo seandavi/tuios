@@ -738,6 +738,7 @@ Hold the person's nonce on this connection without a screen. The reply carries h
 | Param | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `session` | string |  |  | The session the nonce is for. The nonce then acts only in that session. Omit it for every session. |
+| `draws_popups` | bool |  |  | Set it to true when this app draws popups. The popup verb and tml-open with target popup then work while no TUI client is attached, as long as the presence lasts. |
 
 | Result field | Type | Description |
 |---|---|---|

@@ -32,7 +32,10 @@ type attachment struct {
 
 	mu    sync.Mutex
 	rings map[string]*session.OutputRing
+	cuts  map[string]*imageCut
 	lc    *linkConn
+
+	images imageStore
 
 	once sync.Once
 	done chan struct{}
@@ -52,7 +55,7 @@ func (cs *clientSession) attachFor(id uint64) (*attachment, error) {
 	if err != nil {
 		return nil, err
 	}
-	a := &attachment{cs: cs, id: id, daemon: d, out: trplink.NewOutbox(AttachBacklog), rings: map[string]*session.OutputRing{}, done: make(chan struct{})}
+	a := &attachment{cs: cs, id: id, daemon: d, out: trplink.NewOutbox(AttachBacklog), rings: map[string]*session.OutputRing{}, cuts: map[string]*imageCut{}, done: make(chan struct{})}
 	cs.attaches[id] = a
 	go a.readDaemon()
 	return a, nil
@@ -119,7 +122,7 @@ func (a *attachment) servePane(lc *linkConn, pane string, ring *session.OutputRi
 		if err != nil {
 			return
 		}
-		err = session.ServePaneOutput(lc.ctx, st, pane, ring, from)
+		err = session.ServePaneOutputRefs(lc.ctx, st, session.PaneOutputServe{Pane: pane, Ring: ring, Seq: from, Ref: func(ref session.ImageRef) { a.sendImage(lc, ref) }})
 		if errors.Is(err, session.ErrOutputOverrun) {
 			a.cs.s.cfg.Logf("trp: the client fell behind the output of pane %s", pane)
 		}
@@ -133,6 +136,7 @@ func (a *attachment) ring(pane string) *session.OutputRing {
 	r := a.rings[pane]
 	if r == nil {
 		r = session.NewOutputRing(PaneRing)
+		r.Dropped = a.images.drop
 		a.rings[pane] = r
 		if a.lc != nil && a.lc.ctx.Err() == nil {
 			a.servePane(a.lc, pane, r, 0)
@@ -151,7 +155,7 @@ func (a *attachment) readDaemon() {
 		if m.Type == tuiosession.MsgPTYOutput {
 			pane, data, err := tuiosession.ParseBinaryPTYMessage(m.Payload)
 			if err == nil {
-				_, _ = a.ring(pane).Write(data)
+				a.cutImages(pane, data)
 			}
 			continue
 		}

@@ -163,6 +163,7 @@ type App struct {
 	cmdAt                     time.Time
 	wantFocus                 string
 	popShown                  string
+	tour                      tourState
 	grid, gridSeen            [2]int
 	cell                      cellSize
 	paintScale                float32

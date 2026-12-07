@@ -1660,7 +1660,6 @@ func DefaultConfig() *UserConfig {
 				ActionEditScrollback:        {"E"},
 				ActionCopyLastOutput:        {"y"},
 				"set_note":                  {"I"},
-				ActionTogglePaneLog:         {"y"},
 			},
 			WindowPrefix: map[string][]string{
 				"new_window":           {"n"},
@@ -1670,6 +1669,7 @@ func DefaultConfig() *UserConfig {
 				"prefix_prev_window":   {"shift+tab"},
 				"toggle_tiling":        {"t"},
 				"window_prefix_float":  {"f"},
+				ActionTogglePaneLog:    {"o"},
 				"prefix_cancel":        {"esc"},
 				"swap_left":            {"H"},
 				"swap_down":            {"J"},

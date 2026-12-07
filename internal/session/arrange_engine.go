@@ -538,6 +538,8 @@ func (e *engine) run(p ArrangeParams) error {
 		return e.splitRatio(p.Pane, p.Target, p.Ratio)
 	case "place":
 		return e.place(p)
+	case "stack", "stack.open", "unstack":
+		return e.stackOp(p)
 	}
 	return errors.New("no such layout change: " + p.Op)
 }

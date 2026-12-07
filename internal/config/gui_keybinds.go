@@ -41,6 +41,8 @@ var GUIActionDescriptions = map[string]string{
 	"gui_toggle_files":         "Show or hide the files panel",
 	"gui_toggle_right_sidebar": "Show or hide the right sidebar",
 	"gui_quick_terminal":       "Show or hide the quick terminal, from any app",
+	"gui_reply_mention":        "Name a pane, an agent or a file in the reply",
+	"gui_reply_preview":        "Show the newest image of the reply at full size",
 }
 
 // GUIMenuIDs maps each id of a guios menu command to the action it runs. The
@@ -76,6 +78,7 @@ var GUIMenuIDs = func() map[string]string {
 		"rightSidebar.toggle": "gui_toggle_right_sidebar",
 		"text.bigger":         "gui_font_bigger", "text.smaller": "gui_font_smaller", "text.reset": "gui_font_reset",
 		"quickTerminal.toggle": "gui_quick_terminal",
+		"reply.mention":        "gui_reply_mention", "reply.preview": "gui_reply_preview",
 	}
 	for n := '1'; n <= '9'; n++ {
 		m["workspace."+string(n)] = "switch_workspace_" + string(n)
@@ -145,6 +148,8 @@ func getDefaultGUIKeybinds() map[string][]string {
 		"gui_font_bigger":          {"mod+="},
 		"gui_font_smaller":         {"mod+-"},
 		"gui_font_reset":           {"mod+0"},
+		"gui_reply_mention":        {"mod+shift+m"},
+		"gui_reply_preview":        {"mod+shift+i"},
 	}
 	if macOSHost {
 		kb["command_palette"] = append(kb["command_palette"], "cmd+p")

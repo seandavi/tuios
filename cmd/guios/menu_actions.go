@@ -33,6 +33,8 @@ var menuActions = []menuAction{
 	{id: "agents.toggle", menu: "Session"},
 	{id: "agents.new", menu: "Session"},
 	{id: "machine.keepAwake", menu: "Session"},
+	{id: "reply.mention", menu: "Session"},
+	{id: "reply.preview", menu: "Session"},
 	{id: "session.next", menu: "Session"},
 	{id: "session.previous", menu: "Session"},
 	{id: "session.rename", menu: "Session"},

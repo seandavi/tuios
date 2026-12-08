@@ -34,6 +34,10 @@ func settingsIndex() []searchEntry {
 		{"appearance", locales.SetAppearance(), "window-theme dark light mode system"},
 		{"appearance", locales.SetLanguage(), "language locale translation chinese english 语言 中文"},
 		{"appearance", locales.SetTranslucent(), "window-translucent vibrancy blur material transparency"},
+		{"appearance", locales.SetSaverOn(), "screensaver screen saver idle effect animation tuiffects"},
+		{"appearance", locales.SetSaverEffect(), "screensaver effect random matrix rain"},
+		{"appearance", locales.SetShowKeys(), "show_key_events showkeys keycast screencast recording keys pressed"},
+		{"appearance", locales.SetShowKeyCount(), "show_key_count showkeys keycast count"},
 		{"appearance", locales.SetBackground(), "theme background wash colors terminal petal mist meadow dusk tide apricot aurora dune paper plain gradient color"},
 
 		{"terminal", locales.SetFont(), "font-family typeface jetbrains mono nerd"},
@@ -112,6 +116,7 @@ var actionWords = map[string]string{
 	"agents.toggle":       "agents cockpit inbox approvals thread mail board",
 	"agents.new":          "new agent start spawn launch claude codex fan attempts worktree task",
 	"machine.keepAwake":   "keep awake sleep suspend caffeinate power inhibit",
+	"view.celebrate":      "celebrate confetti party sparkle",
 	"session.next":        "switch tab forward",
 	"session.previous":    "switch tab back backward",
 	"session.rename":      "name title label",

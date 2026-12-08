@@ -109,6 +109,7 @@ var menuActions = []menuAction{
 	{id: "text.smaller", menu: "View"},
 	{id: "text.reset", menu: "View"},
 	{id: "quickTerminal.toggle", menu: "View", global: true},
+	{id: "view.celebrate", menu: "View"},
 }
 
 func findMenuAction(id string) (menuAction, bool) {

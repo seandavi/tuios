@@ -176,6 +176,9 @@ type App struct {
 	nav                       navigator
 	go2                       gotoState
 	pip                       pipState
+	cast                      keycast
+	saver                     saverState
+	party                     celebration
 	subOpen                   map[string]bool
 	ka                        keepAwake
 	sb                        sidebarKeys
@@ -874,6 +877,9 @@ func (a *App) termOptions(id string, conn *gated) terminal.Options {
 		OnKeyEvent: func(ev ui.InputEvent) bool {
 			mods, key := ev.Mods, ev.Key
 			a.keyAt, a.keyPane = time.Now(), id
+			if a.saverTakes() {
+				return true
+			}
 			if a.ownKey(id, ev) || a.keyDown(id, mods, key) {
 				return true
 			}
@@ -893,6 +899,9 @@ func (a *App) termOptions(id string, conn *gated) terminal.Options {
 			return true
 		},
 		OnText: func(ev ui.InputEvent) bool {
+			if a.saverTakes() {
+				return true
+			}
 			if a.ownText(id, ev) || a.takeTyped([]byte(ev.Text)) {
 				return true
 			}
@@ -959,6 +968,9 @@ func (a *App) apply(s settings.Settings, save bool) {
 		}()
 	}
 	client.SetPaneEnv(s.Env)
+	if old.ShowKeys != s.ShowKeys {
+		a.cast.on = nil
+	}
 	font := old.FontFamily != s.FontFamily || old.FontSize != s.FontSize || old.FontWeight != s.FontWeight ||
 		old.LineHeight != s.LineHeight || old.Ligatures != s.Ligatures || old.Thicken != s.Thicken
 	themes := old.LightTheme != s.LightTheme || old.DarkTheme != s.DarkTheme

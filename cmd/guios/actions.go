@@ -174,6 +174,8 @@ func (a *App) run(id string, args map[string]string) {
 		a.zoom(0, true)
 	case quickAction:
 		a.toggleQuick()
+	case "view.celebrate":
+		a.celebrate(true)
 	}
 	if a.win != nil {
 		a.win.Invalidate()
@@ -223,6 +225,7 @@ var actionTitles = map[string]func() string{
 	"session.attention":       locales.ActionJumpToAttention,
 	"agents.toggle":           locales.ActionAgents,
 	"machine.keepAwake":       locales.ActionKeepAwake,
+	"view.celebrate":          locales.ActionCelebrate,
 	"agents.new":              locales.ActionNewAgent,
 	"session.next":            locales.ActionNextSession,
 	"session.previous":        locales.ActionPreviousSession,
@@ -335,7 +338,7 @@ func (a *App) menu() *mygo.Menu {
 			{Label: locales.MenuQuit(), Accelerator: quitKeys, ToolTip: locales.MenuQuitTip(), Click: func(*mygo.MenuItem, *mygo.Window) { mygo.App.Quit() }},
 			a.item("app.quitAll")}}
 	}
-	view := append(a.items("View", []string{"sidebar.toggle", "rightSidebar.toggle", "changes.toggle", "files.toggle"}, []string{"text.bigger", "text.smaller", "text.reset"}, []string{quickAction}),
+	view := append(a.items("View", []string{"sidebar.toggle", "rightSidebar.toggle", "changes.toggle", "files.toggle"}, []string{"text.bigger", "text.smaller", "text.reset"}, []string{quickAction, "view.celebrate"}),
 		mygo.Separator(), &mygo.MenuItem{Role: mygo.RoleToggleFullScreen})
 	if inspectorWanted {
 		view = append(view, &mygo.MenuItem{Role: mygo.RoleToggleDevTools})

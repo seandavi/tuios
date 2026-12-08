@@ -63,6 +63,8 @@ func (f *fixture) OpenPane(m, s, w string, changed func()) phone.Pane {
 func (f *fixture) Pair(context.Context, string, func(string)) error { return errors.New("no") }
 func (f *fixture) Add(context.Context, string, string) error        { return nil }
 func (f *fixture) Forget(string) error                              { return nil }
+func (f *fixture) Mark(string, map[string]any) (string, error)      { return "", nil }
+func (f *fixture) Dismiss(string, string) error                     { return nil }
 func (f *fixture) Refresh()                                         {}
 func (f *fixture) PublicKey() string {
 	return "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForFramesOnlyNotARealKey0000 tuios-mobile"

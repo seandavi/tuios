@@ -193,6 +193,7 @@ type App struct {
 	prompt                    *promptState
 	help                      helpState
 	cm                        *copyMode
+	mc                        *multiCopy
 	cmScale                   float32
 	refocused                 string
 
@@ -697,9 +698,7 @@ func (a *App) dropTerm(id string) {
 		delete(a.terms, id)
 	}
 	delete(a.early, id)
-	if a.cm != nil && a.cm.pane == id {
-		a.cm = nil
-	}
+	a.dropCopyPane(id)
 	if a.find.pane == id {
 		a.find.pane = ""
 	}

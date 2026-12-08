@@ -149,6 +149,8 @@ while IFS= read -r p; do
 	.golangci.yml) f[go]=1 f[vet]=1 f[lint_all]=1 pkg=no ;;
 	clienttests/*) f[clienttests]=1 pkg=no ;;
 	spec/*) f[spec]=1 pkg=no ;;
+	# No Go build reads the Rust SDK. just trp-rust tests it.
+	trp/sdk/rust/*) pkg=no ;;
 	go.mod | */go.mod | go.sum | */go.sum | go.work | go.work.sum)
 		# A change beyond the pins runs everything (go-test-affected.sh
 		# prints "all"). Every module file is part of the Nix vendor hash and

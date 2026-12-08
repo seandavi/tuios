@@ -22162,3 +22162,27 @@ The frames are `rex-sidebar`, `rex-sidebar-open`, `rex-sidebar-down` and
 `rex-agent-blocked` under `TUIOS_E2E_FRAMES`. Repeat from `e2e/tui` with
 `rex` on `PATH`:
 `TUIOS_E2E=1 TUIOS_E2E_BIN=/path/to/tuios go test -count=1 -run '^TestRex(Directory|Sidebar|AgentState)$' -v .`.
+
+## The Rust SDK of TRP
+
+`TestTRPRustSDKAgainstTheGoSession` and `TestTRPRustSDKAgainstTuios`
+(`trp_rust_test.go`) drive `trp/sdk/rust/examples/e2e.rs`. Each run cuts the
+link with a UDP relay and resumes the session through a new relay. Each control
+breaks the SDK and runs the test that must catch it. The codec controls run the
+conformance suite and `cargo test --test vectors`.
+
+Run on 2026-12-08 on macOS:
+
+| Change | Test | Failure | Verdict |
+| --- | --- | --- | --- |
+| `PinVerifier` in `transport.rs` skips the compare | `TestTRPRustSDKAgainstTheGoSession` | "a server key that does not match the pin was trusted" | caught |
+| `on_control` in `client.rs` sends no Pong for a server Ping | `TestTRPRustSDKAgainstTheGoSession` | "the server closed the connection (code 0)" | caught |
+| Hello carries no pane offsets | `TestTRPRustSDKAgainstTheGoSession` | "the server opened no pane-output stream in time" | caught |
+| The proof signs another exporter value (`EXPORTER_LABEL` changed) | `TestTRPRustSDKAgainstTheGoSession` | "the key proof does not verify" | caught |
+| A new input stream does not send the input that has no ack | `TestTRPRustSDKAgainstTheGoSession` | "input 2 was not acknowledged in time" | caught |
+| The heartbeat never counts the link as dead | `TestTRPRustSDKAgainstTheGoSession` | "the client did not find the cut link dead" | caught |
+| `stream_pane` drops `from_seq` | `TestTRPRustSDKAgainstTuios` | "the stream after the cut is snapshot at 144, want resume at 132" | caught |
+| The codec decodes strings with `from_utf8_lossy` | conformance suite | "reject/invalid-utf8 roundtrip: accepted malformed bytes" | caught |
+| The frame reader takes a varint that is not in its shortest form | conformance suite | "frames/long-type-varint frames: accepted a malformed stream" | caught |
+
+Repeat with `just trp-rust`, with the change in place.

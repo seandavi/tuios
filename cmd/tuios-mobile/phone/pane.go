@@ -103,6 +103,9 @@ func (a *App) paneScreen(c *ui.Context, s *Style, r Route, alone bool) {
 			if m.Item("Messages").Chosen() {
 				a.Open(Route{Kind: routeThread, Machine: r.Machine, Session: r.Session, Window: r.Window, Title: r.Title, Harness: harness}, false)
 			}
+			if ag != nil && m.Item("Checkpoints").Chosen() {
+				a.Open(Route{Kind: routeCheckpoints, Machine: r.Machine, Session: r.Session, Window: r.Window, Title: r.Title, Harness: harness}, false)
+			}
 			if a.snap.Keyboard {
 				label := "Show the key bar"
 				if a.barShown {

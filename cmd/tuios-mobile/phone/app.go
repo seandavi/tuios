@@ -140,6 +140,8 @@ type App struct {
 	toast       string
 	toastAt     time.Time
 	riskyArm    string
+	ask         *askState
+	listGen     int
 
 	pair pairState
 	add  addState
@@ -334,6 +336,9 @@ func (a *App) View(c *ui.Context) {
 	})
 	if a.sheet != nil {
 		a.approveSheet(c, s, *a.sheet)
+	}
+	if a.ask != nil {
+		a.askSheet(c, s)
 	}
 	a.toastView(c, s)
 }

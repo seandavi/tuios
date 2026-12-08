@@ -44,6 +44,9 @@ func (a *App) closeUnused() {
 	for _, k := range a.stageKeys {
 		keep[k] = true
 	}
+	if a.find != nil && !keep[a.find.pane] {
+		a.find = nil
+	}
 	for k, p := range a.panes {
 		if !keep[k] {
 			p.Close()
@@ -112,8 +115,14 @@ func (a *App) paneScreen(c *ui.Context, s *Style, r Route, alone bool) {
 					a.barShown = !a.barShown
 				}
 			}
+			if m.Item("Find in pane").Chosen() {
+				a.openFind(r)
+			}
 			if m.Item("Copy the selection").Chosen() {
 				a.copySelection(p)
+			}
+			if m.Item("Paste").Chosen() {
+				a.pasteInto(c, p)
 			}
 			if m.Item("Larger text").Chosen() {
 				a.runAction(r, actionFontBigger)
@@ -128,6 +137,9 @@ func (a *App) paneScreen(c *ui.Context, s *Style, r Route, alone bool) {
 	})
 	if e := p.Err(); e != "" {
 		s.Txt(c, e, s.Type.Meta, s.Need).PaddingX(20).Wrap()
+	}
+	if a.find != nil && a.find.pane == r.key() {
+		a.findBar(c, s, p)
 	}
 	a.flush = alone
 	a.terminal(c.Key("term-"+r.key()), s, r, p)
@@ -231,9 +243,10 @@ func (a *App) terminal(c *ui.Context, s *Style, r Route, p Pane) {
 			a.copySelection(p)
 		}
 		if m.Item("Paste").Chosen() {
-			if txt := c.ReadClipboard(); txt != "" {
-				p.Send(t.Paste(txt))
-			}
+			a.pasteInto(c, p)
+		}
+		if m.Item("Find in pane").Chosen() {
+			a.openFind(r)
 		}
 		if m.Item("Messages").Chosen() {
 			a.Open(Route{Kind: routeThread, Machine: r.Machine, Session: r.Session, Window: r.Window, Title: r.Title, Harness: r.Harness}, false)
@@ -267,6 +280,9 @@ func (a *App) drawTerm(pt *ui.Painter, rect ui.Rect, s *Style, t *termview.Term,
 		size = max(fit, termMinSize*a.fontScale)
 	}
 	cellW := w10 / 100 * size
+	if w, _ := pt.MeasureText(0, ui.Span{Text: probe, Font: MonoFont, Size: size}); w > 0 {
+		cellW = w / float32(len(probe))
+	}
 	cellH := 18.0 / 13.0 * size
 	gridW := cellW * float32(f.Cols)
 	gridH := cellH * float32(f.Rows)

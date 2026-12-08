@@ -140,6 +140,7 @@ type App struct {
 	toast       string
 	toastAt     time.Time
 	riskyArm    string
+	find        *findState
 
 	pair pairState
 	add  addState

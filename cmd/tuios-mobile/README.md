@@ -128,6 +128,10 @@ An Android emulator reaches the computer's 127.0.0.1 at 10.0.2.2.
   `qa/mutants/glyphs-from-font.patch` is a bug it must catch.
   `TestBlockArtHasNoSeams` checks the same without a device, at five
   densities.
+- `qa/progress.sh` checks the OSC 7501 reports of a pane in the session
+  list: the message and the progress of a working report, and the
+  message alone for done. `qa/mutants/progress-no-bar.patch` and
+  `qa/mutants/progress-window-only.patch` are bugs it must catch.
 - `framegen` draws every screen at phone, fold and tablet sizes, in dark
   and light, without a device.
 - `TestAppTransportOverSSH` and `TestAppModelAnswersAnApprovalOverSSH` in

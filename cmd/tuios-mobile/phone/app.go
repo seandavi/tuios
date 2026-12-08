@@ -155,6 +155,8 @@ type App struct {
 	st         *Style
 	fontScale  float32
 	holds      map[string]hold
+	curPane    *Route
+	lastPane   *Route
 }
 
 // New is the app over b.
@@ -189,6 +191,13 @@ func (a *App) Style() *Style {
 // Open shows a route over the current tab, as the only route on compact
 // screens' stack when replace is set.
 func (a *App) Open(r Route, replace bool) {
+	if r.Kind == routePane {
+		if a.curPane != nil && a.curPane.key() != r.key() {
+			prev := *a.curPane
+			a.lastPane = &prev
+		}
+		a.curPane = &r
+	}
 	if replace {
 		a.stack = a.stack[:0]
 	}

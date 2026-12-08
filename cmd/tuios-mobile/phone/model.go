@@ -78,6 +78,23 @@ type Backend interface {
 	Refresh()
 	// PublicKey is this phone's public key line.
 	PublicKey() string
+	// Queue answers an agent's open text prompt with text, or else queues
+	// text to be typed as a prompt when the agent comes to rest. It
+	// returns the queue entry's id, or empty when it answered a prompt.
+	Queue(machine string, ag dc.Agent, text string) (string, error)
+	// Queued lists the messages waiting in a pane's queue.
+	Queued(machine, session, window string) ([]Queued, error)
+	// Unqueue drops a message from a pane's queue. With now it then types
+	// text into the pane at once and submits it.
+	Unqueue(machine, session, window, id, text string, now bool) error
+}
+
+// Queued is a message that waits in a pane's queue.
+type Queued struct {
+	ID      string `json:"id"`
+	Preview string `json:"preview"`
+	By      string `json:"by"`
+	State   string `json:"state"`
 }
 
 // Pane is a pane the phone shows.

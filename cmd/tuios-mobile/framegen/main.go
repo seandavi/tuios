@@ -60,10 +60,14 @@ func (f *fixture) OpenPane(m, s, w string, changed func()) phone.Pane {
 	p.size(80, 24)
 	return p
 }
-func (f *fixture) Pair(context.Context, string, func(string)) error { return errors.New("no") }
-func (f *fixture) Add(context.Context, string, string) error        { return nil }
-func (f *fixture) Forget(string) error                              { return nil }
-func (f *fixture) Refresh()                                         {}
+func (f *fixture) Pair(context.Context, string, func(string)) error           { return errors.New("no") }
+func (f *fixture) Add(context.Context, string, string) error                  { return nil }
+func (f *fixture) Forget(string) error                                        { return nil }
+func (f *fixture) Refresh()                                                   {}
+func (f *fixture) Queue(string, dc.Agent, string) (string, error)             { return "", nil }
+func (f *fixture) Queued(string, string, string) ([]phone.Queued, error)      { return nil, nil }
+func (f *fixture) Unqueue(string, string, string, string, string, bool) error { return nil }
+
 func (f *fixture) PublicKey() string {
 	return "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForFramesOnlyNotARealKey0000 tuios-mobile"
 }

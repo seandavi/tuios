@@ -26,20 +26,23 @@ const blockArt = "\x1b[H\x1b[2J" +
 
 type artBackend struct{ t *termview.Term }
 
-func (b *artBackend) Snapshot() Snapshot                               { return Snapshot{} }
-func (b *artBackend) Approve(string, dc.AttentionItem, bool) error     { return nil }
-func (b *artBackend) Deny(string, dc.AttentionItem, string) error      { return nil }
-func (b *artBackend) Reply(string, dc.Agent, string) error             { return nil }
-func (b *artBackend) Thread(string, string) ([]dc.Message, error)      { return nil, nil }
-func (b *artBackend) Windows(string, string) ([]dc.WindowRow, error)   { return nil, nil }
-func (b *artBackend) Layout(string, string) (*Tree, error)             { return nil, errors.New("none") }
-func (b *artBackend) SetLayout(string, string, *Tree) error            { return nil }
-func (b *artBackend) OpenPane(string, string, string, func()) Pane     { return artPane{b.t} }
-func (b *artBackend) Pair(context.Context, string, func(string)) error { return nil }
-func (b *artBackend) Add(context.Context, string, string) error        { return nil }
-func (b *artBackend) Forget(string) error                              { return nil }
-func (b *artBackend) Refresh()                                         {}
-func (b *artBackend) PublicKey() string                                { return "" }
+func (b *artBackend) Snapshot() Snapshot                                         { return Snapshot{} }
+func (b *artBackend) Approve(string, dc.AttentionItem, bool) error               { return nil }
+func (b *artBackend) Deny(string, dc.AttentionItem, string) error                { return nil }
+func (b *artBackend) Reply(string, dc.Agent, string) error                       { return nil }
+func (b *artBackend) Thread(string, string) ([]dc.Message, error)                { return nil, nil }
+func (b *artBackend) Windows(string, string) ([]dc.WindowRow, error)             { return nil, nil }
+func (b *artBackend) Layout(string, string) (*Tree, error)                       { return nil, errors.New("none") }
+func (b *artBackend) SetLayout(string, string, *Tree) error                      { return nil }
+func (b *artBackend) OpenPane(string, string, string, func()) Pane               { return artPane{b.t} }
+func (b *artBackend) Pair(context.Context, string, func(string)) error           { return nil }
+func (b *artBackend) Add(context.Context, string, string) error                  { return nil }
+func (b *artBackend) Forget(string) error                                        { return nil }
+func (b *artBackend) Refresh()                                                   {}
+func (b *artBackend) PublicKey() string                                          { return "" }
+func (b *artBackend) Queue(string, dc.Agent, string) (string, error)             { return "", nil }
+func (b *artBackend) Queued(string, string, string) ([]Queued, error)            { return nil, nil }
+func (b *artBackend) Unqueue(string, string, string, string, string, bool) error { return nil }
 
 type artPane struct{ t *termview.Term }
 

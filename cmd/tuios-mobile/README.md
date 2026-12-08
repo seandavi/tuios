@@ -10,7 +10,9 @@ It shows what your agents need from you and lets you answer:
   with Always allow, and a reply. Then what else waits, what works and
   what failed.
 - **Agents** and their thread, **sessions** and their panes, **machines**
-  and **settings**.
+  and **settings**. In an agent's Messages, Send queues the message as
+  the agent's next prompt, or answers its open text prompt. The messages
+  that wait show above the composer with Send now and Cancel.
 - **Panes**: one pane at a time on a compact screen, sized to fit the
   screen while no TUI client shows its session (see below). On a large screen the
   session's layout tree is drawn as tiles, the panes that wait first, with
@@ -103,6 +105,11 @@ An Android emulator reaches the computer's 127.0.0.1 at 10.0.2.2.
 - `qa/search.sh` checks the Inbox search: a search for one agent shows its
   approval on the card, and Allow reaches that agent and not the other.
   `qa/mutants/search-keeps-decision.patch` is a bug it must catch.
+- `qa/queue.sh` queues two messages for a fake agent at work, cancels
+  the second, sends the first now, and queues a third that the daemon
+  types when the agent stops work. It reads the daemon's queue and what
+  the pane got after each step. `qa/mutants/queue-cancel-first.patch`
+  and `qa/mutants/queue-now-keeps-entry.patch` are bugs it must catch.
 - `qa/stale.sh` checks approvals that can no longer be answered: when the
   program in a pane ends, its approval leaves the Inbox; when a hold ends,
   the sheet and the row say why and offer no Allow button.

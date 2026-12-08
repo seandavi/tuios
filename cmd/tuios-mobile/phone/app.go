@@ -140,6 +140,7 @@ type App struct {
 	toast       string
 	toastAt     time.Time
 	riskyArm    string
+	queuedText  map[string]string
 
 	pair pairState
 	add  addState
@@ -160,7 +161,7 @@ type App struct {
 // New is the app over b.
 func New(b Backend, h Hooks, s Settings) *App {
 	RegisterFonts()
-	return &App{B: b, Hooks: h, Set: s, drafts: map[string]*string{}, panes: map[string]Pane{},
+	return &App{B: b, Hooks: h, Set: s, drafts: map[string]*string{}, panes: map[string]Pane{}, queuedText: map[string]string{},
 		bar: termview.DefaultBar([]termview.BarAction{{Action: "gui_inbox", Label: "Inbox"}}), fontScale: 1, pending: make(chan func(), 64)}
 }
 

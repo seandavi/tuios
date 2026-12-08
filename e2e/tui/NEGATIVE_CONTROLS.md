@@ -22389,3 +22389,24 @@ Run on 2026-12-07 on Linux:
 
 Repeat from `e2e/tui`:
 `TUIOS_E2E=1 TUIOS_E2E_BIN=/path/to/tuios go test -count=1 -v -run '^TestBlurredHostPausesTheShimmer$' .`.
+
+## stream-pane output batching
+
+`TestStreamPaneBatchesABurst` (`e2e/tui/stream_pane_batch_test.go`) streams a
+pane over the local socket while awk writes 20,000 lines with a flush after
+each, and then types 20 keys 150 ms apart. It holds the frames of the burst to
+at least 2 KiB on average and the median echo of a key to under 15 ms. Run on
+2026-12-08 on macOS, real backend. The artifact is `stream-batch.txt` under
+`TUIOS_E2E_FRAMES`.
+
+| Control | Test | Result |
+| --- | --- | --- |
+| The batch wait left out of `paneStream.stream` (the build before the change) | `TestStreamPaneBatchesABurst` | **caught**: "the 3759 frames of the burst averaged 303 bytes" |
+| The batch wait made unconditional and 30 ms long | `TestStreamPaneBatchesABurst` | **caught**: "the median echo of a key typed after a quiet spell took 30.9ms" |
+
+The fixed build sent the same burst in 8 frames (138 KB each on average), and
+the median echo was 0.15 ms.
+
+```sh
+just e2e '^TestStreamPaneBatchesABurst$' -v
+```

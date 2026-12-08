@@ -305,7 +305,7 @@ func actionTitle(id string) string {
 		return d
 	}
 	if d := config.ActionDescriptions[action]; d != "" {
-		return d
+		return tuiDesc(action, d)
 	}
 	return action
 }

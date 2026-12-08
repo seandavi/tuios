@@ -833,7 +833,7 @@ func (a *App) allKeymapItems(s *proto.Session, tuiosOf map[string]string, shown 
 		if desc == "" || !runs && !tui {
 			continue
 		}
-		title := desc
+		title := tuiDesc(action, desc)
 		if shown[strings.ToLower(title)] {
 			continue
 		}

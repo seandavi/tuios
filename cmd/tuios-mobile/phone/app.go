@@ -155,6 +155,11 @@ type App struct {
 	st         *Style
 	fontScale  float32
 	holds      map[string]hold
+	link       paneLink
+}
+
+type paneLink struct {
+	key, url string
 }
 
 // New is the app over b.

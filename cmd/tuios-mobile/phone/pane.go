@@ -112,6 +112,11 @@ func (a *App) paneScreen(c *ui.Context, s *Style, r Route, alone bool) {
 					a.barShown = !a.barShown
 				}
 			}
+			if l := a.link; l.url != "" && l.key == r.key() && p.Term().HasSelection() {
+				if m.Item("Open the link").Chosen() {
+					c.OpenURL(l.url)
+				}
+			}
 			if m.Item("Copy the selection").Chosen() {
 				a.copySelection(p)
 			}
@@ -410,7 +415,9 @@ func (a *App) termGestures(box ui.Element, r Route, p Pane, ps *paneState) {
 	if box.LongPressed() {
 		if x, y, ok := box.PointerPosition(); ok {
 			cx, cy := ps.cellAt(x, y)
-			t.SelectWord(t.PointAt(cx, cy))
+			at := t.PointAt(cx, cy)
+			t.SelectWord(at)
+			a.link = paneLink{key: r.key(), url: t.LinkAt(at)}
 			ps.gestured = true
 		}
 	}

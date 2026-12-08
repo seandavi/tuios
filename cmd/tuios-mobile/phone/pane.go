@@ -103,6 +103,11 @@ func (a *App) paneScreen(c *ui.Context, s *Style, r Route, alone bool) {
 			if m.Item("Messages").Chosen() {
 				a.Open(Route{Kind: routeThread, Machine: r.Machine, Session: r.Session, Window: r.Window, Title: r.Title, Harness: harness}, false)
 			}
+			if n := a.nextNeed(r); n != nil {
+				if m.Item("Next agent that needs you").Chosen() {
+					a.openInPlace(Route{Kind: routePane, Machine: n.Machine, Session: n.Session(), Window: n.Window(), Title: n.Name(), Harness: n.Harness()})
+				}
+			}
 			if a.snap.Keyboard {
 				label := "Show the key bar"
 				if a.barShown {
